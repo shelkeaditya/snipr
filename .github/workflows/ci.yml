@@ -41,7 +41,11 @@ jobs:
       IMAGE: ghcr.io/${{ github.repository }}:${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: docker build -t "$IMAGE" app
+      - run: >
+          docker build
+          --provenance=false
+          --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}"
+          -t "$IMAGE" app
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}
